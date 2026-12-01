@@ -34,6 +34,7 @@
 #include "frank/storage.h"
 #include "frank/video.h"
 #include "hardware/sync.h"
+#include "pico/rand.h"
 #include "pico/stdlib.h"
 
 #include "../../openxcom/src/Engine/Game.h"
@@ -43,6 +44,7 @@
 #include "../../openxcom/src/Menu/LoadGameState.h"
 #include "../../openxcom/src/Mod/Mod.h"
 #include "../../openxcom/src/Engine/Palette.h"
+#include "../../openxcom/src/Engine/RNG.h"
 #include "../../openxcom/src/Engine/Options.h"
 #include "../../openxcom/src/Savegame/SavedGame.h"
 #include "../../openxcom/src/Savegame/SavedBattleGame.h"
@@ -370,6 +372,14 @@ int main(void) {
     std::vector<char *> argv;
     for (auto &s : args) argv.push_back(&s[0]);
     argv.push_back(nullptr);
+
+    /* OpenXcom seeds its generator with time(0), 0 here (no clock): a
+     * xorshift at 0 stays 0, every roll the first choice (every soldier one
+     * name, every shot the same). The chip's own randomness instead. */
+    uint64_t seed;
+    do seed = get_rand_64(); while (!seed);
+    RNG::setSeed(seed);
+    srand((unsigned)(seed >> 32));
 
     Logger::reportingLevel() = LOG_INFO;
     try {

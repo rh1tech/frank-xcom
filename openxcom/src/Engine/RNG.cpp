@@ -66,6 +66,13 @@ uint64_t getSeed()
  */
 void setSeed(uint64_t n)
 {
+#ifdef FRANK_XCOM
+	// frank-xcom: 0 is no seed for this generator (it stays 0): a save made
+	// while it was 0 (time(0) at start, the board has no clock) keeps the
+	// one the firmware seeded from the chip (src/port/main.cpp)
+	if (n == 0)
+		return;
+#endif
 	x = n;
 }
 

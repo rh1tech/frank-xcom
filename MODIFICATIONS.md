@@ -40,6 +40,7 @@ code is still there beside it; `FRANK_XCOM_TRACE` marks debugging traces only.
 | File | Change |
 |---|---|
 | `Engine/CrossPlatform.cpp` | No pwd.h, execinfo.h, dlfcn.h (newlib on bare metal) |
+| `Engine/RNG.cpp`, `src/port/main.cpp` | The generator seeded from the chip's randomness (upstream: time(0), 0 here: a xorshift at 0 stays 0, every roll the same); a seed of 0 from a save ignored |
 | `Engine/Logger.h` | The log on the console too (and see above) |
 | `Engine/Game.cpp`, `Engine/Game.h` | The console's requests carried out at the top of the loop; the state stack readable; frame timing |
 | `src/port/main.cpp` | `Options::FPS` 0: the flip waits for the blank, OpenXcom's own limiter (whole milliseconds, 17 for 16.7) beside it dropped frames |

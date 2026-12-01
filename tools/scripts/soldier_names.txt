@@ -1,0 +1,21 @@
+# A new UFO game: its soldiers have names of their own (the generator is seeded).
+# Coordinates are the game's 320x200 screen.
+boot
+waitstate 30 MainMenuState
+click 110 100                  # New Game
+waitstate 10 NewGameState
+click 160 41                   # Beginner
+click 119 172                  # OK
+waitstate 90 BuildNewBaseState
+click 150 100                  # a site in central Africa (UFO bases stand on land)
+waitstate 10 BaseNameState
+type Atlantis
+key return
+waitstate 30 GeoscapeState
+settle GeoscapeState 30
+click 287 17                   # BASES
+waitstate 20 BasescapeState
+click 288 89                   # SOLDIERS
+wait 2
+cmd state
+snap soldiers

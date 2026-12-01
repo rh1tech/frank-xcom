@@ -43,5 +43,5 @@ target_compile_definitions(frank_xcom PRIVATE ${XCOM_DEFINES}
     FRANK_SRAM_SMALL=0
     PICO_MALLOC_PANIC=0)   # the heap in PSRAM: SRAM stays free for C++ exceptions (SRAM only) and hot buffers
 target_compile_options(frank_xcom PRIVATE -O2 -fno-math-errno $<$<COMPILE_LANGUAGE:CXX>:-Wno-psabi>)
-target_link_libraries(frank_xcom frank_video frank_audio frank_storage frank_input)
+target_link_libraries(frank_xcom frank_video frank_audio frank_storage frank_input pico_rand)
 frank_firmware(frank_xcom NAME frank-xcom)
