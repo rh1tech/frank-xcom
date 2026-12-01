@@ -2,7 +2,7 @@
 # frank-xcom — build for one board: ./build.sh [BOARD] [-clean] [-uart]
 #   BOARD: M2 (default M2), or HOST (SDL2 on this machine); -uart: console on the UART
 # Output: build-<board>/<board>_frank-xcom.uf2
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 set -e
 cd "$(dirname "$0")"
 BOARD=M2; CLEAN=0; CONSOLE=""

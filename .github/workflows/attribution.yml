@@ -3,7 +3,7 @@
 #
 # Copyright (c) 2026 Mikhail Matveev <xtreme@rh1.tech>
 # https://github.com/rh1tech/frank-xcom
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # The server-side gate: every pushed commit and every pull request commit
 # goes through tools/check-attribution.sh, the same script the local hooks

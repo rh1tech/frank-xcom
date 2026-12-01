@@ -4,7 +4,7 @@
 #
 # Copyright (c) 2026 Mikhail Matveev <xtreme@rh1.tech>
 # https://github.com/rh1tech/frank-xcom
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Installs the repository's git hooks (once per clone): commit-msg,
 # applypatch-msg and pre-push refuse history that credits an AI

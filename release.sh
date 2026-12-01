@@ -1,7 +1,7 @@
 #!/bin/bash
 # frank-xcom — release images for every board: ./release.sh [A.BB]
 # Output: release/<board>_frank-xcom_A_BB.uf2 (console on the UART: the native USB is the host)
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 set -e
 cd "$(dirname "$0")"
 [ -n "$1" ] && echo "$1" > version.txt
