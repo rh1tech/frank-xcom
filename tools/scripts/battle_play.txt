@@ -1,0 +1,28 @@
+# A battle played through: a soldier walks, the game is saved, the mission
+# aborted (the debriefing), then the save loaded again.
+include battle_setup.txt
+cmd where
+cmd walkby 0 -6                # six tiles north, on the ground
+wait 15                        # the walk (and the camera following it)
+cmd where
+snap walked
+cmd save frankbattle
+wait 10
+settle BattlescapeState 20
+click 256 168                  # Abort
+wait 2
+cmd state
+key return                     # yes, abort
+waitstate 60 DebriefingState
+wait 2
+snap debriefing
+fps 5 debriefing
+key return
+waitstate 60 MainMenuState
+cmd load frankbattle
+wait 5
+waitstate 120 BattlescapeState
+cmd where
+expect battle turn
+snap loaded
+fps 5 battlescape, loaded

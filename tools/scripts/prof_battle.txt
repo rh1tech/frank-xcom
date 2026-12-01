@@ -1,0 +1,6 @@
+# Where the battlescape's time goes: standing, scrolling.
+include battle_setup.txt
+prof 4 battle still
+key right down
+prof 4 battle scrolling
+key right up

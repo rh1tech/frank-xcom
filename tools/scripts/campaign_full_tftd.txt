@@ -1,0 +1,3 @@
+# TFTD: the campaign mission, then its battle played and ended.
+include campaign_terror_tftd.txt
+include campaign_battle_play.txt

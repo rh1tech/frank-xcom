@@ -1,0 +1,13 @@
+# Where the time goes: the main menu, the still globe, the globe rotating.
+boot
+waitstate 30 MainMenuState
+prof 4 main menu
+click 110 100
+waitstate 10 NewGameState
+click 160 41
+click 119 172
+waitstate 90 BuildNewBaseState
+prof 4 globe still
+key left down
+prof 4 globe rotating
+key left up

@@ -1,0 +1,44 @@
+# UFO: Enemy Unknown, a campaign mission: a terror site detected, the
+# Skyranger sent, the landing, the battle (with the geoscape beneath it), the
+# end of it. Coordinates: the 320x200 screen.
+boot
+waitstate 30 MainMenuState
+click 110 100                  # New Game
+waitstate 10 NewGameState
+click 160 41                   # Beginner
+click 119 172
+waitstate 90 BuildNewBaseState
+click 150 100                  # central Africa
+waitstate 10 BaseNameState
+type Kinshasa
+key return
+waitstate 30 GeoscapeState
+key 5                          # 1 hour a step
+# a terror site stays a day or two: there is time to get there
+awaitstate 2400 MissionDetectedState GeoscapeState
+wait 2
+snap mission_detected
+click 128 138                  # Intercept
+wait 2
+cmd state
+click 100 82                   # Skyranger-1 (the first craft)
+wait 2
+cmd state
+expect ConfirmDestinationState
+key return                     # yes, that destination
+wait 1
+key 3                          # 5 minutes a step
+awaitstate 900 ConfirmLandingState GeoscapeState
+wait 1
+key return                     # begin the mission
+awaitstate 300 BriefingState GeoscapeState
+wait 2
+snap briefing
+key return
+# the inventory first (closed with Escape), or the battlescape at once
+awaitstate 180 BattlescapeState BriefingState GeoscapeState
+wait 3
+snap campaign_battle
+cmd where
+cmd mem
+fps 10 campaign battlescape

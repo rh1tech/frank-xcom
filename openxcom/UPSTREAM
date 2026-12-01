@@ -1,0 +1,4 @@
+OpenXcom upstream: https://github.com/OpenXcom/OpenXcom
+commit 4a4bae5fa2e5a09282928e84943fc84b093e34ff (2026-09-28)
+src/ and bin/{common,standard} as they are there; changes are guarded by FRANK_XCOM
+and listed in ../MODIFICATIONS.md.

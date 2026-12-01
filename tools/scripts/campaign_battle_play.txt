@@ -1,0 +1,27 @@
+# Continues a campaign battle (campaign_terror_ufo.txt): a soldier walks out,
+# three turns pass (the aliens and the civilians move), the mission is
+# aborted, the debriefing, back to the geoscape.
+settle BattlescapeState 30
+cmd walkby 0 -5
+wait 15
+cmd where
+loop 3
+  key backspace                # end the turn
+  wait 3
+  awaitwhere 300 side 0        # the aliens' and the civilians' turns, then X-Com's
+  cmd where
+  cmd mem
+endloop
+fps 10 campaign battlescape, later turn
+click 256 168                  # Abort
+wait 2
+key return
+awaitstate 120 DebriefingState
+wait 2
+snap debriefing
+key return
+awaitstate 120 GeoscapeState
+wait 3
+cmd where
+cmd mem
+fps 10 geoscape after the battle

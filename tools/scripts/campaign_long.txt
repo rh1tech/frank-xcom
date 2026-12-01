@@ -1,0 +1,36 @@
+# A long campaign: a new game, the first base, then the world left to run
+# at 1 hour a step for game weeks, the popups answered, the memory and the
+# frame rate watched, a save now and then. Coordinates: TFTD's base site;
+# geoscape_ufo.txt has UFO's.
+boot
+waitstate 30 MainMenuState
+click 110 100                  # New Game
+waitstate 10 NewGameState
+click 160 41                   # Beginner
+click 119 172
+waitstate 90 BuildNewBaseState
+click 90 145
+waitstate 10 BaseNameState
+type Atlantis
+key return
+waitstate 30 GeoscapeState
+key 5                          # 1 hour a step
+loop 8
+  wait 20
+  settle GeoscapeState 60
+  key 5
+  cmd where
+  cmd mem
+  fps 5 campaign
+endloop
+cmd save frankcampaign         # some six game weeks in
+wait 5
+loop 4
+  wait 20
+  settle GeoscapeState 60
+  key 5
+  cmd where
+  cmd mem
+endloop
+wait 30                        # a game over (a base that does nothing) ends in the main menu
+cmd where

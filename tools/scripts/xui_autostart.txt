@@ -1,0 +1,50 @@
+# F12: Start at boot on, saved; Quit to games (the selection, no autostart);
+# a reboot starts the game by itself; then it is turned off again.
+boot
+awaitstate 240 MainMenuState
+cmd xcfg autostart off
+key f12
+wait 1
+click 48 106                   # SYSTEM
+wait 1
+click 160 68                   # Start at boot (the third row): on
+wait 1
+snap boot_on
+key s                          # SAVE
+wait 2
+snap saved
+key return                     # OK
+wait 1
+key q                          # QUIT TO GAMES
+wait 1
+restarted return               # YES: the board restarts
+cmd state
+expect XuiWelcome
+key return
+wait 3
+cmd state
+expect XuiSelect               # no countdown: it stays
+snap select_after_quit
+key return
+awaitstate 240 MainMenuState
+# with Start at boot on, a plain restart starts the game by itself
+reset
+awaitstate 240 MainMenuState
+cmd where
+expect master xcom1
+cmd xcfg
+expect autostart 'xcom1'
+# and off again
+key f12
+wait 1
+click 48 106
+wait 1
+click 160 68
+wait 1
+key s
+wait 2
+key return
+key escape
+key escape
+cmd xcfg
+expect autostart ''

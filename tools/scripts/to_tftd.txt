@@ -1,0 +1,9 @@
+# Switch the master mod to Terror From The Deep, and check its main menu.
+boot
+waitstate 120 MainMenuState
+cmd master xcom2
+wait 5
+waitstate 240 MainMenuState
+cmd where
+expect master xcom2
+fps 5 TFTD main menu

@@ -1,0 +1,26 @@
+# A skirmish from the main menu's New Battle (the Mission Generator):
+# the battle's loading, the battlescape's frame rate.
+# Coordinates are the game's 320x200 screen.
+boot
+waitstate 30 MainMenuState
+click 210 100                  # New Battle
+waitstate 10 NewBattleState
+wait 2                         # the window opens
+snap generator
+click 57 184                   # OK: the map is built
+waitstate 120 BriefingState
+wait 2
+snap briefing
+key return
+waitstate 60 InventoryState      # the soldiers' kit first
+cmd allocs reset
+wait 2
+snap inventory
+settle BattlescapeState 30
+snap battle
+fps 10 battlescape, still
+key right down                 # scroll the map
+fps 5 battlescape scrolling
+key right up
+key tab                        # the next soldier
+fps 10 battlescape, a soldier selected

@@ -1,0 +1,17 @@
+# The battlescape's frame rate: standing, scrolling, a soldier selected.
+include battle_setup.txt
+snap battle
+fps 10 battlescape, still
+# back and forth: on the map, not off its edge
+fpsstart 5 battlescape scrolling
+loop 3
+  key right down
+  wait 0.8
+  key right up
+  key left down
+  wait 0.8
+  key left up
+endloop
+fpswait
+key tab
+fps 10 battlescape, next soldier

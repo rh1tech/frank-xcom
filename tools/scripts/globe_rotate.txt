@@ -1,0 +1,32 @@
+# The globe turning, left, right, up, down, at the start of a new game (no popups yet).
+boot
+waitstate 120 MainMenuState
+cmd master xcom2              # TFTD (the base site below is its sea)
+wait 5
+waitstate 240 MainMenuState
+wait 2
+click 110 100
+waitstate 10 NewGameState
+click 160 41
+click 119 172
+waitstate 90 BuildNewBaseState
+click 90 145
+waitstate 10 BaseNameState
+type Atlantis
+key return
+waitstate 30 GeoscapeState
+key left down
+fps 5 globe rotating left
+key left up
+key up down
+fps 5 globe rotating up
+key up up
+key plus
+key plus
+wait 2
+key right down
+fps 5 globe rotating right, zoomed in
+key right up
+wait 1
+snap after_rotation
+fps 3 globe still again

@@ -1,0 +1,15 @@
+# The geoscape at 1 hour a step (the hourly spikes), profiled.
+boot
+waitstate 30 MainMenuState
+click 110 100
+waitstate 10 NewGameState
+click 160 41
+click 119 172
+waitstate 90 BuildNewBaseState
+click 90 145
+waitstate 10 BaseNameState
+type Atlantis
+key return
+waitstate 30 GeoscapeState
+key 5
+prof 8 geoscape 1 hour

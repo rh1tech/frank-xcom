@@ -1,0 +1,5 @@
+# The main menu: the boot, the screen, its frame rate.
+boot
+waitstate 30 MainMenuState
+snap menu
+fps 10 main menu

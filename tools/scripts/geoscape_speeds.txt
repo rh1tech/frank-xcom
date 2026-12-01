@@ -1,0 +1,35 @@
+# The geoscape's clock at each speed, popups answered (a new TFTD/UFO game).
+boot
+waitstate 30 MainMenuState
+click 110 100
+waitstate 10 NewGameState
+click 160 41
+click 119 172
+waitstate 90 BuildNewBaseState
+click 90 145
+waitstate 10 BaseNameState
+type Atlantis
+key return
+waitstate 30 GeoscapeState
+cmd where
+key 3
+fpsstart 5 5 minutes a step
+run 5
+fpswait
+cmd where
+key 4
+fpsstart 5 30 minutes a step
+run 5
+fpswait
+cmd where
+key 5
+fpsstart 5 1 hour a step
+run 5
+fpswait
+cmd where
+key 6
+fpsstart 5 1 day a step
+run 5
+fpswait
+cmd where
+key 1

@@ -1,0 +1,23 @@
+# The globe zoomed in (twice) and turning, profiled.
+boot
+waitstate 120 MainMenuState
+cmd master xcom2              # TFTD (the base site below is its sea)
+wait 5
+waitstate 240 MainMenuState
+wait 2
+click 110 100
+waitstate 10 NewGameState
+click 160 41
+click 119 172
+waitstate 90 BuildNewBaseState
+click 90 145
+waitstate 10 BaseNameState
+type Atlantis
+key return
+waitstate 30 GeoscapeState
+key plus
+key plus
+wait 2
+key right down
+prof 4 globe zoomed rotating
+key right up

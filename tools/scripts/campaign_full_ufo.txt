@@ -1,0 +1,4 @@
+# UFO: the master mod switched, the campaign mission, then its battle played and ended.
+include to_ufo.txt
+include campaign_terror_ufo.txt
+include campaign_battle_play.txt

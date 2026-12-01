@@ -1,0 +1,14 @@
+# F12 over a battle: the window, then the map again with its own colours.
+include battle_setup.txt
+snap battle_before
+key f12
+wait 1
+cmd state
+expect XuiSettings
+snap battle_f12
+key escape
+wait 1
+cmd state
+expect BattlescapeState
+snap battle_after
+fps 5 battlescape after F12

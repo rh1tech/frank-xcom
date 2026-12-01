@@ -1,0 +1,47 @@
+# TFTD (or UFO): a new game, the first base, the geoscape under load.
+# Coordinates are the game's 320x200 screen.
+boot
+waitstate 30 MainMenuState
+snap menu
+fps 10 main menu
+click 110 100                  # New Game
+waitstate 10 NewGameState
+click 160 41                   # Beginner
+click 119 172                  # OK
+waitstate 90 BuildNewBaseState
+snap place_base
+fps 10 globe, placing the base
+click 90 145                   # a site in the South Atlantic
+waitstate 10 BaseNameState
+type Atlantis
+key return
+waitstate 30 GeoscapeState
+snap geoscape
+fps 10 globe, 5 seconds
+key 5                          # 1 hour a step: the world simulation runs
+fps 10 globe, 1 hour
+key 1
+settle GeoscapeState 30        # whatever was detected meanwhile
+key left down                  # rotate the globe
+fps 5 globe rotating
+key left up
+key plus                       # zoom in twice
+key plus
+wait 2
+snap zoomed
+fps 10 globe zoomed in
+key minus
+key minus
+settle GeoscapeState 30
+click 287 17                   # BASES
+waitstate 20 BasescapeState
+snap base
+fps 10 base view
+key escape
+settle GeoscapeState 30
+click 287 41                   # UFOPAEDIA
+waitstate 10 UfopaediaStartState
+snap ufopaedia
+fps 5 ufopaedia menu
+key escape
+waitstate 10 GeoscapeState

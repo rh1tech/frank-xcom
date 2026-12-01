@@ -1,0 +1,14 @@
+# Continues battle.txt: a soldier walks, the turn ends, the aliens move, X-Com's turn again.
+waitstate 10 BattlescapeState
+snap turn1
+click 150 120                  # a tile: the selected soldier walks there
+wait 6
+snap walked
+key backspace                  # end the turn
+wait 3
+cmd state
+wait 30                        # the aliens' turn
+settle BattlescapeState 60     # past "turn 2"
+snap turn2
+cmd mem
+fps 10 battlescape, turn 2

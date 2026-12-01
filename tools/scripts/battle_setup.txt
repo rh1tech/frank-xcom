@@ -1,0 +1,14 @@
+# A New Battle skirmish up to the first turn's battlescape (both games).
+boot
+waitstate 30 MainMenuState
+click 210 100                  # New Battle
+waitstate 10 NewBattleState
+wait 2                         # the window opens
+click 57 184                   # OK: the map is built
+waitstate 120 BriefingState
+wait 2
+key return
+waitstate 60 InventoryState    # the soldiers' kit first
+wait 2
+settle BattlescapeState 30
+wait 3

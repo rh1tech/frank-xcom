@@ -1,0 +1,21 @@
+# The geoscape's slow scenes: time running, the globe rotating.
+boot
+waitstate 120 MainMenuState
+cmd master xcom2              # TFTD (the base site below is its sea)
+wait 5
+waitstate 240 MainMenuState
+wait 2
+click 110 100
+waitstate 10 NewGameState
+click 160 41
+click 119 172
+waitstate 90 BuildNewBaseState
+click 90 145
+waitstate 10 BaseNameState
+type Atlantis
+key return
+waitstate 30 GeoscapeState
+prof 4 geoscape running
+key left down
+prof 4 globe rotating
+key left up

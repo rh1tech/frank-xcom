@@ -1,0 +1,10 @@
+# Switch the master mod to UFO: Enemy Unknown, and check its main menu.
+boot
+waitstate 120 MainMenuState
+cmd master xcom1
+wait 5
+waitstate 240 MainMenuState
+cmd where
+expect master xcom1
+snap ufo_menu
+fps 5 UFO main menu

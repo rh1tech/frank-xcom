@@ -1,0 +1,19 @@
+# The geoscape at 30 minutes a step, its popups answered, profiled.
+boot
+waitstate 30 MainMenuState
+click 110 100
+waitstate 10 NewGameState
+click 160 41
+click 119 172
+waitstate 90 BuildNewBaseState
+click 90 145
+waitstate 10 BaseNameState
+type Atlantis
+key return
+waitstate 30 GeoscapeState
+key 4
+cmd fstrace 1
+profstart 8 popups
+run 8
+profwait
+key 1

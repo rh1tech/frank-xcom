@@ -1,0 +1,44 @@
+# The welcome screen, the game selection, the F12 settings window: mouse and keys.
+boot manual
+snap welcome
+mouse 160 176
+wait 1
+click 160 176                  # CONTINUE
+wait 1
+cmd state
+expect XuiSelect
+snap select
+mouse 160 115
+wait 1
+snap select_tftd
+key up                         # back to UFO
+wait 1
+key return
+awaitstate 240 MainMenuState
+key f12
+wait 1
+cmd state
+expect XuiSettings
+snap settings_audio
+key return                     # into the rows
+key down
+key left                       # music volume down
+wait 1
+snap settings_music
+click 48 66                    # CONTROLS
+wait 1
+snap settings_controls
+click 48 106                   # SYSTEM
+wait 1
+snap settings_system
+click 160 181                  # QUIT TO GAMES
+wait 1
+snap settings_quit
+key escape                     # NO
+wait 1
+key escape
+key escape                     # close
+wait 1
+cmd state
+expect MainMenuState
+snap back_to_game

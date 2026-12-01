@@ -1,0 +1,15 @@
+# The battlescape scrolling back and forth over the map, profiled.
+include battle_setup.txt
+key right down
+wait 0.5
+key right up
+profstart 4 battle scrolling
+loop 2
+  key left down
+  wait 1
+  key left up
+  key right down
+  wait 1
+  key right up
+endloop
+profwait

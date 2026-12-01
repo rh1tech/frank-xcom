@@ -1,0 +1,6 @@
+build*/
+release/
+.DS_Store
+__pycache__/
+sdcard/
+build*.log
