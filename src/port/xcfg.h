@@ -44,6 +44,8 @@ bool xcfg_boot(void);
 /* the selection screen is up: these clocks work (frank-idtech1's guard) */
 void xcfg_boot_ok(void);
 bool xcfg_save(void);
+/* From the input poll: after DEL at power-on (DVI), the sound off HDMI */
+void xcfg_dvi_check(void);
 /* the shift, the volume: now */
 void xcfg_apply(void);
 

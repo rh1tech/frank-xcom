@@ -21,6 +21,8 @@
 
 #include "ff.h"
 #include "frank/audio.h"
+#include "frank/video.h"
+#include "port.h"
 #include "frank/clocks.h"
 #include "frank/platform.h"
 #include "frank/psram.h"
@@ -46,7 +48,8 @@ static void defaults(void) {
     xcfg.mouse_speed = 4;
     xcfg.volume = 16;
 #ifdef XCOM_AUDIO
-    xcfg.audio = XCOM_AUDIO == FRANK_AUDIO_I2S ? XCFG_AUDIO_I2S : XCFG_AUDIO_HDMI;
+    xcfg.audio = XCOM_AUDIO == FRANK_AUDIO_I2S && frank_audio_available(FRANK_AUDIO_I2S) ? XCFG_AUDIO_I2S
+                                                                                        : XCFG_AUDIO_HDMI;
 #endif
 }
 
@@ -184,4 +187,17 @@ bool xcfg_take_skip_autostart(void) {
     const bool skip = watchdog_hw->scratch[3] == SKIP_MAGIC;
     watchdog_hw->scratch[3] = 0;
     return skip;
+}
+
+/* DEL held at power-on (frank-sdk: plain DVI this boot, no HDMI sound): the
+ * sound to the I2S DAC, saved, so the next boots start in DVI too */
+void xcfg_dvi_check(void) {
+    static bool done;
+    if (done || !frank_video_dvi_forced()) return;
+    done = true;
+    if (xcfg.audio != XCFG_AUDIO_HDMI || !frank_audio_available(FRANK_AUDIO_I2S)) return;
+    xcfg.audio = XCFG_AUDIO_I2S;
+    port_audio_switch(FRANK_AUDIO_I2S);
+    xcfg_save();
+    printf("xcfg: DEL at power-on: the sound on I2S, saved\n");
 }

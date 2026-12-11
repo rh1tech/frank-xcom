@@ -101,7 +101,7 @@ of a value; the right button goes back, the wheel changes a value. **Save** writ
 | **Audio** | Master volume | 0-16, everything the board plays |
 | | Music, Sound, Interface volume | 0-16, the game's own |
 | | Output | Stereo, Swapped, Mono |
-| | Device | HDMI, I2S (those the board has) |
+| | Device | HDMI, I2S (those the board has); I2S by default, the picture plain DVI unless the sound is on HDMI; Del held at power-on brings DVI back |
 | **Controls** | Mouse speed | 1-8 (4: as the mouse reports) |
 | | Invert Y | Off, On |
 | | Keyboard | US, UK, German, French |

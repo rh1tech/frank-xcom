@@ -427,6 +427,7 @@ Uint16 port_key_char(SDLKey k, int shift) {
 
 static void input_pump(void) {
     frank_input_poll();
+    xcfg_dvi_check();   /* DEL at power-on: the sound off HDMI */
     frank_key_t ev;
     while (frank_input_key(&ev)) {
         SDLKey k = hid_key(layout_usage(ev.key));

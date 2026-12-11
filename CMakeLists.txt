@@ -10,7 +10,9 @@ cmake_minimum_required(VERSION 3.19)
 
 set(FRANK_BOARD "M2" CACHE STRING "Board: M2")
 set(FRANK_CONSOLE "uart" CACHE STRING "Console: uart (the probe), the native USB is the host")
-set(XCOM_AUDIO "HDMI" CACHE STRING "Sound output at boot: HDMI or I2S")
+# I2S by default: with the sound off HDMI the picture is plain DVI, which
+# every monitor shows (frank-sdk); a board without a DAC plays on HDMI
+set(XCOM_AUDIO "I2S" CACHE STRING "Sound output at boot: HDMI or I2S")
 set_property(CACHE XCOM_AUDIO PROPERTY STRINGS HDMI I2S)
 if(NOT FRANK_SDK)
     set(FRANK_SDK ${CMAKE_CURRENT_LIST_DIR}/frank-sdk)
